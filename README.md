@@ -44,4 +44,4 @@ cp -r lijia-hkrr ~/.claude/skills/
 
 仟流科技 CEO，专注 AI 应用落地。
 
-公众号：搜「佳哥CC」
+公众号：搜「李佳 Lijia」
