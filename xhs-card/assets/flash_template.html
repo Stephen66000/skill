@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1440px;
+    background: #FAF8F3;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 160px 80px 180px;
+  }
+
+  /* 顶部引语——小字铺垫 */
+  .setup {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 900;
+    font-size: {{SETUP_SIZE}}px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #0a0a0a;
+    word-break: keep-all;
+  }
+
+  /* 中部核心词——超大砸重 */
+  .hero {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 900;
+    font-size: {{HERO_SIZE}}px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #0a0a0a;
+    word-break: keep-all;
+  }
+
+  /* 底部落地——中等灰字 */
+  .steps {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 900;
+    font-size: {{STEPS_SIZE}}px;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    color: #8a8a8a;
+    word-break: keep-all;
+  }
+
+  /* 浅蓝记号笔高亮（用在 hero 层，最多 1-2 处） */
+  .hl {
+    display: inline;
+    background: linear-gradient(transparent 30%, rgba(138, 210, 230, 0.65) 30%);
+    padding-bottom: 0.06em;
+  }
+
+  {{CUSTOM_CSS}}
+</style>
+</head>
+<body>
+  <div class="setup">{{SETUP_TEXT}}</div>
+  <div class="hero">{{HERO_TEXT}}</div>
+  <div class="steps">{{STEPS_TEXT}}</div>
+</body>
+</html>

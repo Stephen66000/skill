@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1440px;
+    overflow: hidden;
+  }
+
+  body {
+    position: relative;
+    background: #AF3035;
+  }
+
+  #canvas-bg {
+    position: absolute;
+    top: -2px; left: -2px;
+    width: 1084px;
+    height: 1444px;
+    display: block;
+  }
+
+  .content {
+    position: absolute;
+    bottom: 200px;
+    left: 88px;
+    right: 88px;
+    z-index: 1;
+  }
+
+  /* 小字开场句 */
+  .label {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 500;
+    font-size: {{LABEL_SIZE}}px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.90);
+  }
+
+  /* 主体句 */
+  .body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 500;
+    font-size: {{BODY_SIZE}}px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  {{CUSTOM_CSS}}
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg" width="1084" height="1444"></canvas>
+
+<div class="content">
+  <div class="label">{{LABEL_TEXT}}</div>
+  <div class="body">{{BODY_TEXT}}</div>
+</div>
+
+<script>
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+const W = 1084, H = 1444;
+
+// 砖红底色
+ctx.fillStyle = '#AF3035';
+ctx.fillRect(0, 0, W, H);
+
+// 噪点生成器
+function makeNoiseCanvas(scale, slope, intercept) {
+  const nc = document.createElement('canvas');
+  nc.width = W; nc.height = H;
+  const nctx = nc.getContext('2d');
+  const imgData = nctx.createImageData(W, H);
+  const d = imgData.data;
+
+  function rand(x, y) {
+    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  function noise(px, py) {
+    const ix = Math.floor(px/scale), iy = Math.floor(py/scale);
+    const fx = (px/scale)-ix, fy = (py/scale)-iy;
+    const ux = fx*fx*(3-2*fx), uy = fy*fy*(3-2*fy);
+    const a=rand(ix,iy), b=rand(ix+1,iy), c=rand(ix,iy+1), dd=rand(ix+1,iy+1);
+    return a+(b-a)*ux+(c-a)*uy+(b-a+dd-c-b+a)*ux*uy;
+  }
+
+  for (let y=0; y<H; y++) for (let x=0; x<W; x++) {
+    let v = Math.max(0, Math.min(1, noise(x,y)*slope+intercept));
+    const bv = Math.round(v*255);
+    const i = (y*W+x)*4;
+    d[i]=bv; d[i+1]=bv; d[i+2]=bv; d[i+3]=255;
+  }
+  nctx.putImageData(imgData, 0, 0);
+  return nc;
+}
+
+function blend(scale, slope, intercept, alpha, mode) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.globalCompositeOperation = mode;
+  ctx.drawImage(makeNoiseCanvas(scale, slope, intercept), 0, 0);
+  ctx.restore();
+}
+
+// 大颗粒（石膏感）
+blend(14, 2.2, -0.6, 0.32, 'overlay');
+// 中颗粒（细节）
+blend(6,  2.0, -0.5, 0.16, 'overlay');
+// 细颗粒（纸张感）
+blend(2.5,1.5, -0.3, 0.09, 'soft-light');
+
+// 暗角
+const vg = ctx.createRadialGradient(W*0.6,H*0.25,W*0.1, W*0.6,H*0.25,W*0.9);
+vg.addColorStop(0,'rgba(0,0,0,0)');
+vg.addColorStop(1,'rgba(50,0,0,0.26)');
+ctx.fillStyle = vg;
+ctx.fillRect(0,0,W,H);
+</script>
+</body>
+</html>
