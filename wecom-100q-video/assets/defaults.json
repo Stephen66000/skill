@@ -1,0 +1,87 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "style": {
+    "font_candidates": [
+      "/System/Library/Fonts/PingFang.ttc",
+      "/System/Library/Fonts/STHeiti Medium.ttc",
+      "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
+    ],
+    "title_font_size": 90,
+    "title_min_font_size": 90,
+    "body_font_size": 54,
+    "minimum_font_size": 48,
+    "text_color": "#FFFFFF",
+    "accent_color": "#0082EF",
+    "shadow_color": "#000000",
+    "shadow_alpha": 230,
+    "left": 80,
+    "title_left": 88,
+    "panel_left": 80,
+    "title_width": 904,
+    "title_line_gap": 12,
+    "title_max_lines": 2,
+    "bar_width": 13,
+    "bar_gap": 28,
+    "panel_width": 780,
+    "panel_padding_x": 44,
+    "panel_padding_y": 42,
+    "panel_radius": 30,
+    "panel_color": "#202830",
+    "panel_alpha": 178,
+    "body_line_gap": 12,
+    "section_gap": 34,
+    "solution_max_lines": 4,
+    "value_max_lines": 3,
+    "content_bottom": 1420,
+    "title_top": 210,
+    "panel_top": 1020
+  },
+  "edit": {
+    "focal_x": 0.5,
+    "focal_y": 0.5,
+    "source_audio_mode": "mute",
+    "music_volume": 0.22
+  },
+  "profiles": {
+    "person": {
+      "label": "人物工作场景",
+      "music_role": "music1_lofi_人物背景.mp3",
+      "style": {
+        "title_top": 210,
+        "title_max_lines": 2,
+        "panel_top": 1020,
+        "panel_width": 780,
+        "panel_padding_x": 44,
+        "panel_padding_y": 42,
+        "panel_alpha": 178,
+        "body_font_size": 54,
+        "minimum_font_size": 48
+      },
+      "edit": {
+        "music_volume": 0.22
+      }
+    },
+    "screen": {
+      "label": "电脑或物品工作场景",
+      "music_role": "music2_jazz_物品背景.mp3",
+      "style": {
+        "title_top": 300,
+        "title_max_lines": 3,
+        "panel_top": 700,
+        "panel_width": 800,
+        "panel_padding_x": 40,
+        "panel_padding_y": 40,
+        "panel_alpha": 140,
+        "body_font_size": 54,
+        "minimum_font_size": 52
+      },
+      "edit": {
+        "music_volume": 0.18
+      }
+    }
+  }
+}

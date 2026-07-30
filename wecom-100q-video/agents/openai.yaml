@@ -1,0 +1,4 @@
+interface:
+  display_name: "企微百问视频"
+  short_description: "用人物或屏幕素材制作三段式企微百问短视频"
+  default_prompt: "使用 $wecom-100q-video 复核文案，并把这段素材制作成企微百问正式视频。"
